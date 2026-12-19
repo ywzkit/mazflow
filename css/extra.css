@@ -1,0 +1,7 @@
+/* CSS yang di-inject ke HALAMAN WEB. Semua class wajib berprefix "ext-". */
+.ext-hl { outline: 2px solid #2563eb !important; outline-offset: 1px; cursor: crosshair !important; }
+.ext-toast {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+  background: #111; color: #fff; padding: 8px 12px; border-radius: 8px;
+  font: 13px system-ui, sans-serif;
+}

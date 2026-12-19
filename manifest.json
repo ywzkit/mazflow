@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "MazFlow",
+  "version": "0.5.0",
+  "description": "MazFlow: antrean prompt Google Flow (Video & Image) dengan card kontrol floating di Shadow DOM.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads",
+    "debugger",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "js/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Buka Google Labs Flow",
+    "default_popup": "views/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://flow.google.com/project/*"
+      ],
+      "js": [
+        "js/icons.js",
+        "js/ui.js",
+        "js/config.js",
+        "js/selectors.js",
+        "js/dom.js",
+        "js/composer.js",
+        "js/generate.js",
+        "js/reference.js",
+        "js/results.js",
+        "js/queue.js",
+        "js/toast.js",
+        "js/modal.js",
+        "js/card.js",
+        "js/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "host_permissions": [
+    "https://flow.google.com/*"
+  ]
+}

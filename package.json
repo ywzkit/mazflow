@@ -1,0 +1,17 @@
+{
+  "name": "mazflow",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i css/input.css -o css/tailwind.css --minify",
+    "css:watch": "tailwindcss -i css/input.css -o css/tailwind.css --watch",
+    "vendor": "node -e \"require('fs').copyFileSync('node_modules/@alpinejs/csp/dist/cdn.min.js','vendor/alpine.csp.min.js')\"",
+    "setup": "npm install && npm run vendor && npm run css",
+    "zip": "node -e \"const m=require('./manifest.json'),n=require('./package.json').name;require('child_process').execSync('tar -a -c -f '+n+'-v'+m.version+'.zip manifest.json css icons js vendor views',{stdio:'inherit'})\"",
+    "release": "npm run setup && npm run zip"
+  },
+  "devDependencies": {
+    "@alpinejs/csp": "^3",
+    "@tailwindcss/cli": "^4",
+    "tailwindcss": "^4"
+  }
+}
